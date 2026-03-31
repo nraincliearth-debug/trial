@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday 💜</title>
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&family=Pacifico&display=swap');
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Quicksand', sans-serif;
+    background: linear-gradient(135deg, #1a0533 0%, #2d0a5c 40%, #1a1050 100%);
+    min-height: 100vh;
+    overflow-x: hidden;
+    color: white;
+  }
+
+  .stars { position: fixed; width: 100%; height: 100%; top: 0; left: 0; pointer-events: none; z-index: 0; }
+  .star { position: absolute; background: white; border-radius: 50%; animation: twinkle var(--d, 3s) infinite alternate; }
+
+  @keyframes twinkle { from { opacity: 0.2; transform: scale(1); } to { opacity: 1; transform: scale(1.4); } }
+
+  .confetti-piece {
+    position: fixed; width: 10px; height: 10px; border-radius: 2px;
+    animation: fall linear infinite; pointer-events: none; z-index: 1;
+  }
+
+  @keyframes fall {
+    0% { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(110vh) rotate(720deg); opacity: 0.3; }
+  }
+
+  .page { display: none; position: relative; z-index: 2; min-height: 100vh; padding: 40px 20px; align-items: center; justify-content: center; flex-direction: column; }
+  .page.active { display: flex; }
+
+  .hero-badge { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.3); border-radius: 50px; padding: 8px 20px; font-size: 13px; letter-spacing: 1px; margin-bottom: 20px; color: rgba(255,255,255,0.7); }
+
+  .hero-name {
+    font-family: 'Pacifico', cursive;
+    font-size: clamp(40px, 10vw, 76px);
+    background: linear-gradient(135deg, #d4a8ff, #a78bfa, #c084fc, #f0abfc);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-align: center;
+    line-height: 1.2;
+    margin-bottom: 12px;
+    animation: slideUp 1s ease;
+  }
+
+  .hero-sub { font-size: 15px; color: rgba(255,255,255,0.6); margin-bottom: 10px; text-align: center; }
+
+  .nicknames { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-bottom: 40px; }
+
+  .nickname-pill { background: rgba(167,139,250,0.15); border: 1px solid rgba(167,139,250,0.4); border-radius: 50px; padding: 6px 16px; font-size: 13px; color: #d4a8ff; animation: popIn 0.5s ease both; }
+  .nickname-pill:nth-child(1) { animation-delay: 0.4s; }
+  .nickname-pill:nth-child(2) { animation-delay: 0.6s; }
+  .nickname-pill:nth-child(3) { animation-delay: 0.8s; }
+
+  .big-cake { font-size: 76px; margin-bottom: 28px; animation: bounce 2s infinite; filter: drop-shadow(0 0 20px rgba(192,132,252,0.5)); }
+  @keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+
+  .btn {
+    background: linear-gradient(135deg, #7c3aed, #a855f7, #c084fc);
+    border: none; border-radius: 50px;
+    padding: 14px 36px;
+    font-family: 'Quicksand', sans-serif;
+    font-size: 15px; font-weight: 700; color: white;
+    cursor: pointer; transition: all 0.3s ease;
+    box-shadow: 0 0 30px rgba(167,139,250,0.35);
+  }
+  .btn:hover { transform: scale(1.05) translateY(-2px); box-shadow: 0 0 40px rgba(167,139,250,0.55); }
+
+  .btn-ghost { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.25); border-radius: 50px; padding: 10px 24px; font-family: 'Quicksand', sans-serif; font-size: 14px; font-weight: 600; color: white; cursor: pointer; margin-top: 14px; transition: all 0.3s ease; }
+  .btn-ghost:hover { background: rgba(255,255,255,0.15); }
+
+  .card { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); border-radius: 24px; padding: 32px; width: 100%; max-width: 520px; backdrop-filter: blur(10px); margin-bottom: 24px; animation: slideUp 0.6s ease; }
+  .card-icon { font-size: 40px; margin-bottom: 16px; display: block; }
+  .card-title { font-family: 'Pacifico', cursive; font-size: 24px; color: #d4a8ff; margin-bottom: 14px; }
+  .card-body { font-size: 15px; line-height: 1.9; color: rgba(255,255,255,0.8); }
+
+  .reasons-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; max-width: 520px; width: 100%; margin-bottom: 24px; }
+  .reason-card { background: rgba(255,255,255,0.06); border: 1px solid rgba(167,139,250,0.2); border-radius: 18px; padding: 20px 16px; text-align: center; cursor: pointer; transition: all 0.3s ease; }
+  .reason-card:hover { background: rgba(167,139,250,0.12); transform: translateY(-3px); border-color: rgba(167,139,250,0.45); }
+  .reason-card.revealed { background: linear-gradient(135deg, rgba(124,58,237,0.25), rgba(168,85,247,0.15)); border-color: rgba(192,132,252,0.45); }
+  .reason-emoji { font-size: 30px; margin-bottom: 8px; display: block; }
+  .reason-hint { font-size: 11px; color: rgba(255,255,255,0.35); margin-bottom: 6px; }
+  .reason-text { font-size: 13px; color: rgba(255,255,255,0.82); line-height: 1.6; }
+
+  .memory-item { display: flex; gap: 16px; margin-bottom: 22px; align-items: flex-start; }
+  .memory-dot { width: 38px; height: 38px; border-radius: 50%; background: linear-gradient(135deg, #7c3aed, #c084fc); display: flex; align-items: center; justify-content: center; font-size: 17px; flex-shrink: 0; box-shadow: 0 0 12px rgba(192,132,252,0.35); }
+  .memory-content { flex: 1; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.08); border-radius: 14px; padding: 14px 16px; }
+  .memory-label { font-size: 11px; color: #a78bfa; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 6px; font-weight: 600; }
+  .memory-text { font-size: 14px; color: rgba(255,255,255,0.78); line-height: 1.65; }
+
+  .wish-box { background: linear-gradient(135deg, rgba(124,58,237,0.18), rgba(192,132,252,0.08)); border: 1px solid rgba(192,132,252,0.3); border-radius: 28px; padding: 40px 32px; max-width: 520px; width: 100%; text-align: center; animation: slideUp 0.6s ease; }
+  .wish-title { font-family: 'Pacifico', cursive; font-size: 30px; background: linear-gradient(135deg, #f0abfc, #d4a8ff, #a78bfa); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; margin-bottom: 20px; }
+  .wish-text { font-size: 15px; line-height: 1.95; color: rgba(255,255,255,0.82); margin-bottom: 20px; }
+  .signature { font-family: 'Pacifico', cursive; font-size: 22px; color: #c084fc; margin-top: 16px; }
+
+  .nav-dots { position: fixed; bottom: 28px; left: 50%; transform: translateX(-50%); display: flex; gap: 8px; z-index: 10; }
+  .nav-dot { width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,0.25); cursor: pointer; transition: all 0.3s ease; }
+  .nav-dot.active { background: #c084fc; width: 24px; border-radius: 4px; box-shadow: 0 0 10px rgba(192,132,252,0.5); }
+
+  .page-nav { display: flex; gap: 12px; margin-top: 12px; flex-wrap: wrap; justify-content: center; }
+  .page-label { font-size: 11px; text-transform: uppercase; letter-spacing: 3px; color: rgba(255,255,255,0.35); margin-bottom: 22px; font-weight: 600; }
+
+  .balloon { position: fixed; font-size: 30px; animation: floatUp linear infinite; pointer-events: none; z-index: 1; }
+
+  @keyframes floatUp { 0% { transform: translateY(110vh) rotate(-5deg); opacity: 0.8; } 50% { transform: translateY(50vh) rotate(5deg); opacity: 0.8; } 100% { transform: translateY(-10vh) rotate(-5deg); opacity: 0; } }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes slideUp { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes popIn { from { opacity: 0; transform: scale(0.5); } to { opacity: 1; transform: scale(1); } }
+</style>
+</head>
+<body>
+
+<!-- Stars -->
+<div class="stars" id="stars"></div>
+
+<!-- Audio Elements -->
+<audio id="bgMusic" loop>
+  <source src="bgmusic.mp3" type="audio/mpeg">
+</audio>
+<audio id="buttonMusic">
+  <source src="buttonmusic.mp3" type="audio/mpeg">
+</audio>
+
+<!-- Page 0: Hero -->
+<div class="page active" id="page-0">
+  <div class="hero-badge">made just for you</div>
+  <div class="big-cake">🎂</div>
+  <div class="hero-name">Happy Birthday,<br>Angela!</div>
+  <div class="hero-sub">aka</div>
+  <div class="nicknames">
+    <span class="nickname-pill">Anges</span>
+    <span class="nickname-pill">Everleigh</span>
+    <span class="nickname-pill">Angela</span>
+  </div>
+  <button class="btn" onclick="goTo(1)">Open your gift 🎁</button>
+  <button class="btn-ghost" onclick="playBG()">Start Music 🎵</button>
+</div>
+
+<!-- Page 1: Message -->
+<div class="page" id="page-1">
+  <div class="page-label">a little message</div>
+  <div class="card">
+    <span class="card-icon">💌</span>
+    <div class="card-title">Hey, Anges.</div>
+    <div class="card-body">
+      So yeah, it's your birthday. And instead of just sending a normal "happy birthday" like everyone else, I figured I'd do something a little different.<br><br>
+      I made this for you — nothing too serious, just a small thing to let you know that you actually matter to people, including me.<br><br>
+      Hope today's been good to you. You deserve it.
+    </div>
+  </div>
+  <div class="page-nav">
+    <button class="btn-ghost" onclick="goTo(0)">← Back</button>
+    <button class="btn" onclick="goTo(2)">Keep going</button>
+  </div>
+</div>
+
+<!-- Page 2: Reasons -->
+<div class="page" id="page-2">
+  <div class="page-label">things about you</div>
+  <div style="font-size:15px; color:rgba(255,255,255,0.6); margin-bottom:20px; text-align:center;">tap each one</div>
+  <div class="reasons-grid">
+    <div class="reason-card" onclick="revealReason(this)">
+      <span class="reason-emoji">😂</span>
+      <div class="reason-hint">tap</div>
+      <div class="reason-text" style="display:none">You're genuinely funny. Not forced, just naturally.</div>
+    </div>
+    <div class="reason-card" onclick="revealReason(this)">
+      <span class="reason-emoji">💜</span>
+      <div class="reason-hint">tap</div>
+      <div class="reason-text" style="display:none">You actually care about people. That's rare, honestly.</div>
+    </div>
+    <div class="reason-card" onclick="revealReason(this)">
+      <span class="reason-emoji">✨</span>
+      <div class="reason-hint">tap</div>
+      <div class="reason-text" style="display:none">You have your own thing going on. You don't try to be anyone else.</div>
+    </div>
+    <div class="reason-card" onclick="revealReason(this)">
+      <span class="reason-emoji">🌙</span>
+      <div class="reason-hint">tap</div>
+      <div class="reason-text" style="display:none">Talking to you never really feels awkward. That's a big deal.</div>
+    </div>
+    <div class="reason-card" onclick="revealReason(this)">
+      <span class="reason-emoji">💪</span>
+      <div class="reason-hint">tap</div>
+      <div class="reason-text" style="display:none">You handle things better than you think you do.</div>
+    </div>
+    <div class="reason-card" onclick="revealReason(this)">
+      <span class="reason-emoji">🎯</span>
+      <div class="reason-hint">tap</div>
+      <div class="reason-text" style="display:none">You're memorable. Like, in a good way — the kind people don't forget.</div>
+    </div>
+  </div>
+  <div class="page-nav">
+    <button class="btn-ghost" onclick="goTo(1)">← Back</button>
+    <button class="btn" onclick="goTo(3)">Next</button>
+  </div>
+</div>
+
+<!-- Page 3: Memories -->
+<div class="page" id="page-3">
+  <div class="page-label">a few things i remember</div>
+  <div style="max-width:520px; width:100%;">
+    <div class="memory-item">
+      <div class="memory-dot">👀</div>
+      <div class="memory-content">
+        <div class="memory-label">First impression</div>
+        <div class="memory-text">I noticed pretty early on that you were different from most people. Hard to explain, but you just stood out.</div>
+      </div>
+    </div>
+    <div class="memory-item">
+      <div class="memory-dot">😄</div>
+      <div class="memory-content">
+        <div class="memory-label">The laughs</div>
+        <div class="memory-text">There's always something to laugh about when you're around. It doesn't even have to be anything special — you just make things fun.</div>
+      </div>
+    </div>
+    <div class="memory-item">
+      <div class="memory-dot">💬</div>
+      <div class="memory-content
